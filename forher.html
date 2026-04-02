@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Server Error</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ff1493;
+            --light-pink: #ff69b4;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f8f9fa;
+            font-family: -apple-system, sans-serif;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            transition: background 1.5s ease;
+        }
+
+        /* --- DISGUISE SCREEN --- */
+        #error-screen {
+            text-align: center;
+            z-index: 100;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 500px;
+            transition: opacity 0.8s ease;
+        }
+
+        #error-screen h1 { font-size: 3em; color: #d9534f; margin: 0; }
+        
+        .btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            font-size: 1rem;
+        }
+
+        /* --- THE HIDDEN LETTER (NO BOX VERSION) --- */
+        #secret-letter {
+            display: none;
+            opacity: 0;
+            z-index: 50;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            transition: opacity 2s ease;
+            /* We removed background, border, and shadows here */
+        }
+
+        /* Added text-shadow so words are readable over any GIF colors */
+        #secret-letter h2 { 
+            color: white; 
+            font-style: italic; 
+            font-size: 2em;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+        }
+
+        #secret-letter p { 
+            font-size: 1.2em; 
+            line-height: 1.6; 
+            color: white; 
+            font-weight: 400;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+        }
+
+        .signature {
+            margin-top: 20px;
+            font-style: italic;
+            color: var(--light-pink) !important;
+            font-weight: bold;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+        }
+
+        /* --- MOBILE ADJUSTMENTS --- */
+        @media only screen and (max-width: 600px) {
+            #error-screen h1 { font-size: 2.2em; }
+            #secret-letter h2 { font-size: 1.6em; }
+            #secret-letter p { font-size: 1.1rem; }
+        }
+
+        /* --- PARTICLES --- */
+        .heart-particle {
+            position: absolute;
+            width: 25px;
+            pointer-events: none;
+            z-index: 99;
+            transition: transform 1.5s cubic-bezier(0, .9, .5, 1), opacity 1.5s;
+        }
+
+        .bg-heart {
+            position: absolute;
+            width: 20px;
+            animation: floatUp 5s linear forwards;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(110vh); opacity: 0; }
+            50% { opacity: 0.9; }
+            to { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="otc.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="error-screen">
+        <h1>404</h1>
+        <p>Resource not found. System stability at 12%.</p>
+        <button class="btn" onclick="revealSurprise(event)">Fix Connection</button>
+    </div>
+
+    <div id="secret-letter">
+        <h2>Connection Restored.</h2>
+        <br>
+            I know these past few days have been working hard for your <b>board exam</b>. I've watched you work so hard, and I'm so proud of your dedication. 
+            <br><br>
+            Take a deep breath. You're going to crush this. I’m right here in your corner, always.
+        </p>
+        <p class="signature">- Your Player 2</p>
+    </div>
+
+    <script>
+        const heartImg = "https://i.imgur.com/S6I8S0m.png"; 
+
+        function revealSurprise(e) {
+            const music = document.getElementById('bg-music');
+            music.volume = 0.4;
+            music.play();
+
+            const x = e.clientX || (e.touches && e.touches[0].clientX);
+            const y = e.clientY || (e.touches && e.touches[0].clientY);
+            
+            for (let i = 0; i < 25; i++) {
+                const p = document.createElement('img');
+                p.src = heartImg;
+                p.className = 'heart-particle';
+                p.style.left = x + 'px';
+                p.style.top = y + 'px';
+                document.body.appendChild(p);
+                const angle = (i / 25) * Math.PI * 2;
+                const dist = 120 + Math.random() * 120;
+                requestAnimationFrame(() => {
+                    p.style.transform = `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px) scale(1.5) rotate(${Math.random()*360}deg)`;
+                    p.style.opacity = '0';
+                });
+                setTimeout(() => p.remove(), 1500);
+            }
+
+            document.getElementById('error-screen').style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('error-screen').style.display = 'none';
+                
+                // YOUR GIF BACKGROUND
+                document.body.style.backgroundImage = "url('her.gif')"; 
+                
+                const letter = document.getElementById('secret-letter');
+                letter.style.display = 'block';
+                setTimeout(() => letter.style.opacity = '1', 50);
+
+                // Continuous hearts drifting up
+                setInterval(() => {
+                    const bh = document.createElement('img');
+                    bh.src = heartImg;
+                    bh.className = 'bg-heart';
+                    bh.style.left = Math.random() * 100 + 'vw';
+                    document.body.appendChild(bh);
+                    setTimeout(() => bh.remove(), 5000);
+                }, 700);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
